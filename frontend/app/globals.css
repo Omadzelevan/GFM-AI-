@@ -47,14 +47,14 @@ body { font-family: var(--font-sans); color: #0f172a; background: #f5f7fb; }
   .app-main .text-slate-700 { color: #d5deeb; }
   .app-main .text-slate-600, .app-main .text-slate-500 { color: #9aabc2; }
   .app-main .text-slate-400 { color: #8293aa; }
-  .app-main .hover\\:bg-slate-50:hover { background-color: #1b2a40; }
-  .app-main .hover\\:bg-slate-100:hover { background-color: #26364e; }
+  .app-main .hover\:bg-slate-50:hover { background-color: #1b2a40; }
+  .app-main .hover\:bg-slate-100:hover { background-color: #26364e; }
   .app-main .table td { color: #d5deeb; }
   .app-main .table th { color: #91a2bb; }
   .app-main .border-dashed { border-color: #40516b; }
   .app-main .shadow-sm { --tw-shadow-color: rgba(0,0,0,.18); }
-  .app-header .border-slate-200, .app-header .border-slate-200\\/80 { border-color: #34445d; }
-  .app-header .bg-white\\/80, .app-header .bg-slate-50\\/80 { background-color: #172337; }
+  .app-header .border-slate-200, .app-header .border-slate-200\/80 { border-color: #34445d; }
+  .app-header .bg-white\/80, .app-header .bg-slate-50\/80 { background-color: #172337; }
   .app-header .text-slate-900, .app-header .text-slate-800 { color: #edf3fc; }
   .app-header .text-slate-500, .app-header .text-slate-400 { color: #9aabc2; }
 }
