@@ -75,15 +75,15 @@ export default function DashboardPage() {
   const weekPct = b.weekly_budget ? (b.week_spent / b.weekly_budget) * 100 : 0;
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="dashboard-page space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-slate-200/70 bg-gradient-to-br from-white via-white to-blue-50/60 px-5 py-5 shadow-sm sm:px-7 sm:py-6">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">{data.family.name}</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">{data.family.name}</h1>
             <Badge tone="blue">{data.family.city}</Badge>
             <Badge tone="slate">{data.family.members_count} წევრი</Badge>
           </div>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-2 text-xs leading-5 text-slate-500 sm:text-sm">
             ბიუჯეტი, ხარჯები და შეკვეთები მართვის პანელში · განახლდა {dateKa(data.generated_at)}
           </p>
         </div>
@@ -92,7 +92,7 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         <Stat
           label="თვიური ბიუჯეტი"
           value={money(b.monthly_budget)}
@@ -117,14 +117,14 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader
             title="ბიუჯეტის მდგომარეობა"
             subtitle="ყველა თანხა გამოითვლება შეკვეთებიდან  — ცოცხალი მონაცემები"
             right={<Wallet className="h-5 w-5 text-slate-400" />}
           />
-          <div className="space-y-5 p-5">
+          <div className="space-y-6 p-5 sm:p-6">
             <div>
               <div className="mb-1.5 flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-600">თვიური</span>
@@ -144,15 +144,15 @@ export default function DashboardPage() {
               <Progress value={weekPct} tone={weekPct > 90 ? "rose" : weekPct > 70 ? "amber" : "emerald"} />
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl bg-slate-50 p-3">
+              <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
                 <p className="text-[11px] text-slate-500">დაკავებული (მოლოდინში)</p>
                 <p className="mt-0.5 text-sm font-semibold text-slate-800">{money(b.month_committed)}</p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3">
+              <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
                 <p className="text-[11px] text-slate-500">უცნობი გადახდები</p>
                 <p className="mt-0.5 text-sm font-semibold text-slate-800">{money(b.month_reserved_unknown)}</p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3">
+              <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
                 <p className="text-[11px] text-slate-500">დამტკიცების მოლოდინში</p>
                 <p className="mt-0.5 text-sm font-semibold text-slate-800">{b.pending_approvals} შეკვეთა</p>
               </div>
@@ -162,7 +162,7 @@ export default function DashboardPage() {
 
         <Card>
           <CardHeader title="ხარჯები კატეგორიებით" subtitle="მიმდინარე თვე" right={<CircleDollarSign className="h-5 w-5 text-slate-400" />} />
-          <div className="h-56 p-3">
+          <div className="h-60 p-4">
             {categoryData.length ? (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -178,7 +178,7 @@ export default function DashboardPage() {
               <div className="flex h-full items-center justify-center text-xs text-slate-400">ამ თვეში ხარჯი ჯერ არ არის</div>
             )}
           </div>
-          <div className="space-y-1 px-5 pb-5">
+          <div className="space-y-2 px-5 pb-5 sm:px-6">
             {categoryData.slice(0, 4).map((c, i) => (
               <div key={c.name} className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-1.5 text-slate-600">
@@ -192,17 +192,17 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <Card>
           <CardHeader title="თვიური დინამიკა" subtitle="ბოლო 6 თვე · შეკვეთების ჯამი" right={<TrendingDown className="h-5 w-5 text-slate-400" />} />
-          <div className="h-64 p-4">
+          <div className="h-64 p-5">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.monthly_history}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e8edf5" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#64748b" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#64748b" }} width={48} />
                 <Tooltip formatter={(v: number) => money(v)} />
-                <Bar dataKey="spent" fill="#1c7ed6" radius={[6, 6, 0, 0]} maxBarSize={44} />
+                <Bar dataKey="spent" fill="#3978df" radius={[6, 6, 0, 0]} maxBarSize={44} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -248,7 +248,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader
             title="მოლოდინში მყოფი შეკვეთები"
@@ -287,7 +287,7 @@ export default function DashboardPage() {
           <div className="space-y-3 p-4">
             {data.recommendations.length ? (
               data.recommendations.map((r) => (
-                <Link key={r.kind + r.title_ka} href={r.action} className="block rounded-xl border border-slate-100 bg-slate-50 p-3 transition-colors hover:border-brand-200 hover:bg-brand-50/50">
+                <Link key={r.kind + r.title_ka} href={r.action} className="block rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-brand-50/60 hover:shadow-sm">
                   <p className="text-xs font-semibold text-slate-800">{r.title_ka}</p>
                   <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{r.body_ka}</p>
                 </Link>
@@ -299,7 +299,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-3">
         <Card>
           <CardHeader title="მალე ამოიწურება" subtitle="ისტორიიდან შეფასებული" right={<CalendarClock className="h-5 w-5 text-slate-400" />} />
           <ul className="divide-y divide-slate-100">
@@ -395,7 +395,7 @@ export default function DashboardPage() {
         )}
       </Card>
 
-      <p className="text-[11px] leading-5 text-slate-400">
+      <p className="border-t border-slate-200/70 pt-4 text-[10px] leading-5 text-slate-400">
         {data.data_note_ka} · მიმდინარე მომხმარებელი: {bootstrap?.identity.name} ({bootstrap?.identity.role}). ყველა თანხა GEL-შია.
       </p>
     </div>
