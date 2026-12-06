@@ -4,58 +4,57 @@
 
 :root {
   --font-sans: "Noto Sans Georgian", "Sylfaen", "Segoe UI", sans-serif;
+  color-scheme: light;
 }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: #0f172a; background: #f5f7fb; }
+::selection { background: #d9edff; }
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  font-family: var(--font-sans);
-  color: #0f172a;
-  background: #f8fafc;
-}
-
-::selection {
-  background: #d9edff;
-}
-
-* {
-  scrollbar-width: thin;
-}
+.app-frame { background: #f5f7fb; }
+.app-sidebar { background: #111827; border-color: rgba(255,255,255,.08); }
+.sidebar-link-active { color: #fff; background: linear-gradient(100deg, rgba(59,130,246,.24), rgba(99,102,241,.12)); box-shadow: inset 2px 0 0 #60a5fa; }
+.app-header { background: rgba(255,255,255,.88); border-color: #e7ebf2; }
+.app-main { min-height: calc(100vh - 130px); }
+.mobile-nav { border-color: #e7ebf2; background: rgba(255,255,255,.92); }
 
 @layer components {
-  .input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500;
-  }
-  .btn-secondary {
-    @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-400;
-  }
-  .btn-danger {
-    @apply btn border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus:ring-rose-400;
-  }
-  .btn-success {
-    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500;
-  }
-  .label {
-    @apply mb-1 block text-xs font-medium text-slate-600;
-  }
-  .table-wrap {
-    @apply overflow-x-auto;
-  }
-  .table {
-    @apply min-w-full divide-y divide-slate-100 text-sm;
-  }
-  .table th {
-    @apply whitespace-nowrap px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500;
-  }
-  .table td {
-    @apply px-4 py-3 align-top text-slate-700;
-  }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white shadow-sm shadow-brand-600/20 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-md focus:ring-brand-500; }
+  .btn-secondary { @apply btn border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 focus:ring-slate-400; }
+  .btn-danger { @apply btn border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus:ring-rose-400; }
+  .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500; }
+  .label { @apply mb-1 block text-xs font-medium text-slate-600; }
+  .table-wrap { @apply overflow-x-auto; }
+  .table { @apply min-w-full divide-y divide-slate-100 text-sm; }
+  .table th { @apply whitespace-nowrap px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[.12em] text-slate-400; }
+  .table td { @apply px-4 py-3.5 align-top text-slate-700; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body, .app-frame { color: #e2e8f0; background: #0b1120; }
+  .app-header { background: rgba(15,23,42,.9); border-color: #263247; }
+  .mobile-nav { background: rgba(15,23,42,.96); border-color: #263247; }
+  .app-main { color: #e2e8f0; }
+  .app-main .bg-white { background-color: #111c2e; }
+  .app-main .bg-slate-50 { background-color: #172337; }
+  .app-main .bg-slate-100 { background-color: #233149; }
+  .app-main .border-slate-100, .app-main .border-slate-200 { border-color: #29384f; }
+  .app-main .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #29384f; }
+  .app-main .text-slate-900, .app-main .text-slate-800 { color: #edf3fc; }
+  .app-main .text-slate-700 { color: #d5deeb; }
+  .app-main .text-slate-600, .app-main .text-slate-500 { color: #9aabc2; }
+  .app-main .text-slate-400 { color: #8293aa; }
+  .app-main .hover\\:bg-slate-50:hover { background-color: #1b2a40; }
+  .app-main .hover\\:bg-slate-100:hover { background-color: #26364e; }
+  .app-main .table td { color: #d5deeb; }
+  .app-main .table th { color: #91a2bb; }
+  .app-main .border-dashed { border-color: #40516b; }
+  .app-main .shadow-sm { --tw-shadow-color: rgba(0,0,0,.18); }
+  .app-header .border-slate-200, .app-header .border-slate-200\\/80 { border-color: #34445d; }
+  .app-header .bg-white\\/80, .app-header .bg-slate-50\\/80 { background-color: #172337; }
+  .app-header .text-slate-900, .app-header .text-slate-800 { color: #edf3fc; }
+  .app-header .text-slate-500, .app-header .text-slate-400 { color: #9aabc2; }
 }
